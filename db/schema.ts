@@ -1,0 +1,5 @@
+import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+export const users=sqliteTable("users",{id:text("id").primaryKey(),username:text("username").notNull().unique(),passwordHash:text("password_hash").notNull(),salt:text("salt").notNull(),recoveryHash:text("recovery_hash").notNull(),worldId:text("world_id"),createdAt:integer("created_at").notNull()});
+export const sessions=sqliteTable("sessions",{hash:text("hash").primaryKey(),userId:text("user_id").notNull().references(()=>users.id),expiresAt:integer("expires_at").notNull()});
+export const attempts=sqliteTable("attempts",{key:text("key").primaryKey(),count:integer("count").notNull(),expiresAt:integer("expires_at").notNull()});
+export const tasks=sqliteTable("tasks",{id:text("id").primaryKey(),userId:text("user_id").notNull().references(()=>users.id),title:text("title").notNull(),done:integer("done").notNull().default(0),sortOrder:integer("sort_order"),createdAt:integer("created_at").notNull(),archivedAt:integer("archived_at")});

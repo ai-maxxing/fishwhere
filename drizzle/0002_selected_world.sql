@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `world_id` text;
