@@ -55,7 +55,7 @@ async function updateTasks(req: Request, body: Record<string, unknown>) {
   if (body.expectedUserId !== undefined && body.expectedUserId !== user.id) {
     return reply({error: "Your signed-in account changed. Please log in again."}, 401);
   }
-  const db = db;
+  
   const {action, id} = body;
   const title = typeof body.title === "string" ? body.title.trim() : "";
 
@@ -211,7 +211,7 @@ export async function POST(req: Request) {
  const salt = randomToken(16), key = recoveryKey();
  const hash = await hashNewPassword(body.password, salt);
  const recoveryHash = await digest(cleanKey(key));
- const db = db;
+
  const update = await transaction(async client => {
    const result = await client.query(
      "UPDATE users SET password_hash=$1,salt=$2,recovery_hash=$3 WHERE id=$4 AND recovery_hash=$5",
